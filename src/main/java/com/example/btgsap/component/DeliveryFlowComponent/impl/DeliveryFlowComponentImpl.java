@@ -29,4 +29,12 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
         System.out.println(repository.findAll());
         return saved + " - Processed by DeliveryFlowServiceImpl";
     }
+
+    @Override
+    public Void updateDeliveryFlow(String order) {
+
+        return null;
+    }
+
+
 }

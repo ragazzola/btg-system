@@ -1,8 +1,6 @@
 package com.example.btgsap.service.impl;
 
 import com.example.btgsap.component.DeliveryFlowComponent.DeliveryFlowComponent;
-import com.example.btgsap.domain.model.Delivery;
-import com.example.btgsap.repository.DeliveryRepository;
 import com.example.btgsap.service.DeliveryFlowService;
 import org.springframework.stereotype.Service;
 
@@ -19,5 +17,10 @@ public class DeliveryFlowServiceImpl implements DeliveryFlowService {
     public String createOrder(String order) {
 
         return component.createDeliveryFlow(order);
+    }
+
+    @Override
+    public Void updateOrder(String order) {
+        return component.updateDeliveryFlow(order);
     }
 }
