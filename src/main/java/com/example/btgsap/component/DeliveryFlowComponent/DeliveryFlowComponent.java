@@ -6,4 +6,5 @@ import org.springframework.stereotype.Component;
 public interface DeliveryFlowComponent {
     String createDeliveryFlow(String order);
     Void updateDeliveryFlow(String order);
+    String getAllDeliveryFlows();
 }

@@ -4,4 +4,5 @@ public interface DeliveryFlowService {
 
     String createOrder(String order);
     Void updateOrder(String order);
+    String getAllOrders();
 }

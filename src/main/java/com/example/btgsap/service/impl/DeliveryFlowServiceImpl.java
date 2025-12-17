@@ -23,4 +23,9 @@ public class DeliveryFlowServiceImpl implements DeliveryFlowService {
     public Void updateOrder(String order) {
         return component.updateDeliveryFlow(order);
     }
+
+    @Override
+    public String getAllOrders() {
+        return component.getAllDeliveryFlows();
+    }
 }

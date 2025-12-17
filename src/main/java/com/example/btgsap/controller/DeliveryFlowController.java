@@ -4,10 +4,7 @@ import com.example.btgsap.component.DeliveryFlowComponent.DeliveryFlowComponent;
 import com.example.btgsap.service.DeliveryFlowService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = {"/delivery-flow"})
@@ -25,8 +22,13 @@ public class DeliveryFlowController {
                 deliveryFlowService.createOrder("Delivery flow created successfully"));
     }
 
+    @GetMapping(value = "/list")
+    public ResponseEntity<String> listDeliveryFlows() {
+        return ResponseEntity.ok(deliveryFlowService.getAllOrders());
+    }
+
     @PatchMapping(value = "/update" )
-    public ResponseEntity<String> updateDeliveryFlow() {
-        return ResponseEntity.ok("Delivery flow updated successfully");
+    public ResponseEntity<Void> updateDeliveryFlow() {
+        return ResponseEntity.ok(deliveryFlowService.updateOrder("order"));
     }
 }
