@@ -1,5 +1,7 @@
 package com.example.btgsap.events.consumer;
 
+import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
+import com.example.btgsap.parser.DeliveryOutboxParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
@@ -17,9 +19,9 @@ public class DeliveryConsumer {
         String key = record.key();
         String payload = record.value();
         try {
-            JsonNode node = objectMapper.readTree(payload);
+            DeliveryOutbox outbox =  DeliveryOutboxParser.fromString(payload);
             // processar evento (ex.: gravar no DB, chamar outro serviço, etc.)
-            System.out.println("Evento recebido. key=" + key + " payload=" + node.toString());
+            System.out.println("Evento recebido. key=" + key + " payload=" + outbox);
             // confirmar offset após processamento
             ack.acknowledge();
         } catch (Exception e) {

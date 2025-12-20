@@ -51,7 +51,6 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
         repository.save(order);
         var deliveryOutbox = new DeliveryOutbox().fromDelivery(order);
         outboxRepository.save(deliveryOutbox);
-
     }
 
     @Override
