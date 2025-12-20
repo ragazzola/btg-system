@@ -1,5 +1,6 @@
 package com.example.btgsap.parser;
 
+import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
 
 public final class DeliveryOutboxParser {
@@ -36,7 +37,7 @@ public final class DeliveryOutboxParser {
                     out.setOrderId(val);
                     break;
                 case "status":
-                    out.setStatus(val);
+                    out.setStatus(DeliveryStatus.valueOf(val));
                     break;
                 case "details":
                     out.setDetails(val);

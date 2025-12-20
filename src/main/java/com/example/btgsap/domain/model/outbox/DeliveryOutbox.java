@@ -1,5 +1,6 @@
 package com.example.btgsap.domain.model.outbox;
 
+import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.Delivery;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -13,14 +14,14 @@ public class DeliveryOutbox {
     @Id
     private Long id;
     private String orderId;
-    private String status;
+    private DeliveryStatus status;
     private String details;
 
     public DeliveryOutbox fromDelivery(Delivery delivery) {
         DeliveryOutbox outbox = new DeliveryOutbox();
         outbox.setId(delivery.getId());
         outbox.setOrderId(delivery.getOrderId());
-        outbox.setStatus(delivery.getStatus());
+        outbox.setStatus(DeliveryStatus.valueOf(delivery.getStatus()));
         outbox.setDetails(delivery.getDetails());
         return outbox;
     }

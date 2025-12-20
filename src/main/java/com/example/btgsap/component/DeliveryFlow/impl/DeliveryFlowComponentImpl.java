@@ -1,10 +1,12 @@
-package com.example.btgsap.component.DeliveryFlowComponent.impl;
+package com.example.btgsap.component.DeliveryFlow.impl;
 
-import com.example.btgsap.component.DeliveryFlowComponent.DeliveryFlowComponent;
+import com.example.btgsap.component.DeliveryFlow.DeliveryFlowComponent;
+import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.Delivery;
 import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
 import com.example.btgsap.repository.DeliveryOutboxRepository;
 import com.example.btgsap.repository.DeliveryRepository;
+import com.example.btgsap.util.UuidUtil;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 
@@ -20,42 +22,43 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
     }
 
     @Override
-    public String createDeliveryFlow(String order) {
+    public Delivery createDeliveryFlow(String order) {
 
         Delivery deliveryOrder = Delivery.builder()
-                .orderId("Second-order")
-                .status("CREATED")
+                .orderId(UuidUtil.newOrderUuid("delivery","order"))
+                .status(DeliveryStatus.CREATED.toString())
                 .details(order)
                 .build();
-        Delivery saved = repository.save(deliveryOrder);
-        System.out.println("Consulta no banco: " + repository.getReferenceById(saved.getId()));
+
+        save(deliveryOrder);
+        //Delivery saved = repository.save(deliveryOrder);
+        System.out.println("Consulta no banco: " + repository.getReferenceById(deliveryOrder.getId()));
         System.out.println(repository.findAll());
-        return saved + " - Processed by DeliveryFlowServiceImpl";
+        return deliveryOrder;
     }
 
     @Override
-    public Void updateDeliveryFlow(String order) {
+    public void updateDeliveryFlow(String order) {
 
-        saveUpdate(Delivery.builder()
+        save(Delivery.builder()
                 .id(2L)
                 .orderId("Second-order")
-                .status("UPDATED")
+                .status(DeliveryStatus.DELIVERED.toString())
                 .details(order)
                 .build());
-        return null;
     }
 
     @Transactional
-    public void saveUpdate(Delivery order) {
-        order.setStatus("Aguardando entrega 4");
+    public void save(Delivery order) {
+        //order.setStatus("Aguardando entrega 4");
         repository.save(order);
         var deliveryOutbox = new DeliveryOutbox().fromDelivery(order);
         outboxRepository.save(deliveryOutbox);
     }
 
     @Override
-    public String getAllDeliveryFlows() {
-        return repository.findAll().toString();
+    public Delivery getDeliveryOrder(String orderId) {
+        return repository.findByOrderId(orderId);
     }
 
 
