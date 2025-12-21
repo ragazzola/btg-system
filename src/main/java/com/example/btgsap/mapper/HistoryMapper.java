@@ -8,8 +8,6 @@ import org.springframework.stereotype.Component;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 
-import static com.example.btgsap.domain.enums.DeliveryStatus.*;
-
 @Component
 public class HistoryMapper {
 
@@ -18,35 +16,14 @@ public class HistoryMapper {
             return null;
         }
 
-        //DeliveryStatus status = delivery.getStatus();
-        String status;
-        if (delivery.getStatus() == null) {
-            status = "-";
-        } else {
-            switch (delivery.getStatus()) {
-                case CREATED:
-                    status = "Pedido Criado";
-                    break;
-                case IN_TRANSIT:
-                    status = "Pedido em Trânsito";
-                    break;
-                case DELIVERED:
-                    status = "Pedido Entregue";
-                    break;
-                case CANCELLED:
-                    status = "Pedido Cancelado";
-                    break;
-                default:
-                    status = delivery.getStatus().toString(); // fallback
-            }
-        }
-
-        String updatedAt = OffsetDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+        String updatedAt = OffsetDateTime.now().format(DateTimeFormatter.ISO_DATE_TIME);
 
         return HistoryOrder.builder()
                 .orderId(delivery.getOrderId())
-                .userStatus(status)
+                .status(String.valueOf(delivery.getStatus()))
                 .updateAt(updatedAt)
                 .build();
     }
 }
+
+

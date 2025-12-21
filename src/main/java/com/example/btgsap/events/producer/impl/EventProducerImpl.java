@@ -17,8 +17,8 @@ public class EventProducerImpl implements EventProducer {
     }
 
     @Override
-    public void publishEvent(String topic, String key, String value) {
-        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(topic, key, value);
+    public void publishEvent(String topic, String value) {
+        CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(topic, value);
 
         future.whenComplete((result, ex) -> {
             if (ex != null) {

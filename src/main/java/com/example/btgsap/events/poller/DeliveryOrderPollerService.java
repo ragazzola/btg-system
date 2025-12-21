@@ -29,7 +29,7 @@ public class DeliveryOrderPollerService {
             try{
                 System.out.println("Polled Delivery Outbox Order: " + order);
                 // Here you would add logic to publish the order to a message broker or another service
-                eventProducer.publishEvent("meu-topico", "key", order.toString());
+                eventProducer.publishEvent("create-order-topic", order.toString());
                 // After publishing, you might want to delete the outbox entry
                 deliveryOutboxRepository.delete(order);
             }catch(Exception e){
@@ -37,6 +37,5 @@ public class DeliveryOrderPollerService {
             }
 
         });
-        // Implementation for polling delivery orders
     }
 }

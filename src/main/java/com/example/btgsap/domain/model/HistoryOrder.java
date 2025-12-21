@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.type.descriptor.DateTimeUtils;
 
 @Entity
 @Table(name = "history-order")
@@ -19,7 +18,7 @@ public class HistoryOrder {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String orderId;
-    private String userStatus;
+    private String status;
     private String updateAt;
 }
 

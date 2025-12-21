@@ -1,9 +1,11 @@
 package com.example.btgsap.component.DeliveryFlow.impl;
 
 import com.example.btgsap.component.DeliveryFlow.DeliveryFlowComponent;
+import com.example.btgsap.domain.dto.DeliveryDTO;
 import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.Delivery;
 import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
+import com.example.btgsap.mapper.DeliveryMapper;
 import com.example.btgsap.repository.DeliveryOutboxRepository;
 import com.example.btgsap.repository.DeliveryRepository;
 import com.example.btgsap.util.UuidUtil;
@@ -15,14 +17,16 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
 
     private final DeliveryRepository repository;
     private final DeliveryOutboxRepository outboxRepository;
+    private final DeliveryMapper deliveryMapper;
 
-    public DeliveryFlowComponentImpl(DeliveryRepository repository, DeliveryOutboxRepository outboxRepository) {
+    public DeliveryFlowComponentImpl(DeliveryRepository repository, DeliveryOutboxRepository outboxRepository, DeliveryMapper deliveryMapper) {
         this.repository = repository;
         this.outboxRepository = outboxRepository;
+        this.deliveryMapper = deliveryMapper;
     }
 
     @Override
-    public Delivery createDeliveryFlow(String order) {
+    public DeliveryDTO createDeliveryFlow(String order) {
 
         Delivery deliveryOrder = Delivery.builder()
                 .orderId(UuidUtil.newOrderUuid("delivery","order"))
@@ -31,10 +35,9 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
                 .build();
 
         save(deliveryOrder);
-        //Delivery saved = repository.save(deliveryOrder);
         System.out.println("Consulta no banco: " + repository.getReferenceById(deliveryOrder.getId()));
         System.out.println(repository.findAll());
-        return deliveryOrder;
+        return deliveryMapper.toDeliveryDto(deliveryOrder);
     }
 
     @Override
@@ -50,16 +53,14 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
 
     @Transactional
     public void save(Delivery order) {
-        //order.setStatus("Aguardando entrega 4");
         repository.save(order);
         var deliveryOutbox = new DeliveryOutbox().fromDelivery(order);
         outboxRepository.save(deliveryOutbox);
     }
 
     @Override
-    public Delivery getDeliveryOrder(String orderId) {
-        return repository.findByOrderId(orderId);
+    public DeliveryDTO getDeliveryOrder(String orderId) {
+        return deliveryMapper.toDeliveryDto(repository.findByOrderId(orderId));
     }
-
 
 }

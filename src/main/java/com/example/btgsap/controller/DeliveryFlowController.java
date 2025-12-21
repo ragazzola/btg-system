@@ -1,5 +1,6 @@
 package com.example.btgsap.controller;
 
+import com.example.btgsap.domain.dto.DeliveryDTO;
 import com.example.btgsap.domain.model.Delivery;
 import com.example.btgsap.service.DeliveryFlowService;
 import org.springframework.http.ResponseEntity;
@@ -16,13 +17,13 @@ public class DeliveryFlowController {
     }
 
     @PostMapping(value = "/create")
-    public ResponseEntity<Delivery> createDeliveryFlow() {
+    public ResponseEntity<DeliveryDTO> createDeliveryFlow() {
         return ResponseEntity.ok(
                 deliveryFlowService.createOrder("Delivery flow created successfully"));
     }
 
     @GetMapping(value = "/details")
-    public ResponseEntity<Delivery> listDeliveryFlows(
+    public ResponseEntity<DeliveryDTO> listDeliveryFlows(
             @RequestHeader(value = "orderId") String orderId) {
         return ResponseEntity.ok(deliveryFlowService.getOrderById(orderId));
     }
