@@ -6,8 +6,10 @@ import com.example.btgsap.domain.model.Delivery;
 import com.example.btgsap.parser.DeliveryParser;
 import com.example.btgsap.repository.DeliveryRepository;
 import com.example.btgsap.service.ProcessOrderService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class ProcessOrderServiceImpl implements ProcessOrderService {
 
@@ -18,12 +20,9 @@ public class ProcessOrderServiceImpl implements ProcessOrderService {
         this.deliveryRepository = deliveryRepository;
     }
 
-    //Regras de maquina de estados para processar o pedido
-    //Se ele ja estiver no status final, nao pode voltar pros anteriores e no semifinal a mesma coisa
     @Override
     public void processOrder(String order) {
         Delivery deliveryToProcess = DeliveryParser.fromString(order);
-
         Delivery existing = deliveryRepository.findByOrderId(deliveryToProcess.getOrderId());
 
         if (existing != null) {
@@ -31,7 +30,7 @@ public class ProcessOrderServiceImpl implements ProcessOrderService {
             DeliveryStatus targetStatus = parseStatus(deliveryToProcess.getStatus());
 
             if (currentStatus == DeliveryStatus.DELIVERED) {
-                System.out.println("Order already in final status, cannot be processed further.");
+                log.info("Order already in final status, cannot be processed further.");
                 return;
             }
 
@@ -40,7 +39,7 @@ public class ProcessOrderServiceImpl implements ProcessOrderService {
             }
         }
         processOrderComponent.processOrder(deliveryToProcess);
-        System.out.println("Order processed: " + order);
+        log.info("Order processed: " + order);
     }
 
     private DeliveryStatus parseStatus(String status) {

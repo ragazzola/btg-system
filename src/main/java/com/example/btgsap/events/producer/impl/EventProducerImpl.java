@@ -1,12 +1,14 @@
 package com.example.btgsap.events.producer.impl;
 
 import com.example.btgsap.events.producer.EventProducer;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.CompletableFuture;
 
+@Slf4j
 @Component
 public class EventProducerImpl implements EventProducer {
 
@@ -22,9 +24,9 @@ public class EventProducerImpl implements EventProducer {
 
         future.whenComplete((result, ex) -> {
             if (ex != null) {
-                System.err.println("Failed to send message to topic " + topic + ": " + ex.getMessage());
+               log.info("Failed to send message to topic " + topic + ": " + ex.getMessage());
             } else {
-                System.out.println("Message sent to topic " + topic + " with offset " + result.getRecordMetadata().offset());
+                log.info("Message sent to topic " + topic + " with offset " + result.getRecordMetadata().offset());
             }
         });
     }

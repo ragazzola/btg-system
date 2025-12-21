@@ -6,12 +6,14 @@ import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
 import com.example.btgsap.events.producer.impl.EventProducerImpl;
 import com.example.btgsap.repository.DeliveryOutboxRepository;
 import com.example.btgsap.repository.DeliveryRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @EnableScheduling
 public class ProcessOrderPollerService {
@@ -36,12 +38,10 @@ public class ProcessOrderPollerService {
                 } else if(order.getStatus().equals(String.valueOf(DeliveryStatus.IN_TRANSIT))){
                     order.setStatus(String.valueOf(DeliveryStatus.DELIVERED));
                 }
-                System.out.println("Polled Delivery Outbox Order: " + order);
-                // Here you would add logic to publish the order to a message broker or another service
+                log.info("Order to be processed and change status: " + order);
                 eventProducer.publishEvent("process-order-topic", order.toString());
-                // After publishing, you might want to delete the outbox entry
             }catch(Exception e){
-                System.out.println("Failed to process order: " + order + " due to " + e.getMessage());
+                log.info("Failed to process order: " + order + " due to " + e.getMessage());
             }
 
         });

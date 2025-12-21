@@ -5,17 +5,13 @@ import com.example.btgsap.domain.model.HistoryOrder;
 import com.example.btgsap.mapper.HistoryMapper;
 import com.example.btgsap.parser.DeliveryOutboxParser;
 import com.example.btgsap.service.ProcessOrderService;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.apache.kafka.clients.producer.ProducerRecord;
-import org.apache.kafka.common.header.internals.RecordHeader;
 import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
-import java.nio.charset.StandardCharsets;
-
+@Slf4j
 @Component
 public class DeliveryConsumer {
 
@@ -35,31 +31,23 @@ public class DeliveryConsumer {
         try {
             HistoryOrder newHistory = historyMapper.toHistoryOrder(DeliveryOutboxParser.fromString(payload));
             component.recordDeliveryHistory(newHistory);
-            // processar evento (ex.: gravar no DB, chamar outro serviço, etc.)
-            System.out.println("Evento recebido. key=" + " payload=" + newHistory);
-            // confirmar offset após processamento
+            log.info("Create order event " + " payload=" + newHistory);
             ack.acknowledge();
         } catch (Exception e) {
-            // log mínimo; decidir política de retry/nack conforme necessário
-            System.err.println("Falha ao processar evento: " + e.getMessage());
-            // confirmar para não travar consumo simples; em produção, implementar retry/dead-letter
+            log.info("Failed to process event: "+payload+ " - " + e.getMessage());
         }
     }
 
     @KafkaListener(topics = "process-order-topic", containerFactory = "kafkaListenerContainerFactory")
     public void listenProcess(ConsumerRecord<String, String> record, Acknowledgment ack) {
-        String orderId = record.value();
+        String order = record.value();
         try {
-            service.processOrder(orderId);
-            // processar evento (ex.: gravar no DB, chamar outro serviço, etc.)
-            // System.out.println("Evento recebido." + "payload=" + newHistory);
-            // confirmar offset após processamento
+            log.info("Update order event recived= " + order);
+            service.processOrder(order);
             ack.acknowledge();
         } catch (Exception e) {
-            // log mínimo; decidir política de retry/nack conforme necessário
-            System.err.println("Falha ao processar evento: " + e.getMessage());
+            System.err.println("Failed to process event: "+order+ " - " + e.getMessage());
             ack.acknowledge();
-            // confirmar para não travar consumo simples; em produção, implementar retry/dead-letter
         }
     }
 }
