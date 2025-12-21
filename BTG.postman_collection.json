@@ -1,0 +1,112 @@
+{
+	"info": {
+		"_postman_id": "163f83b5-6e9c-46ef-b0b3-2c3916849f9d",
+		"name": "BTG",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20998413"
+	},
+	"item": [
+		{
+			"name": "localhost:8080/delivery-flow/create",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/delivery-flow/create",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"delivery-flow",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "localhost:8080/delivery-flow/create Copy",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "orderId",
+						"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/delivery-flow/details",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"delivery-flow",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "localhost:8080/delivery-flow/create Copy 2",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "orderId",
+						"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/delivery-flow/history",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"delivery-flow",
+						"history"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

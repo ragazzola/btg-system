@@ -25,6 +25,8 @@ Requisitos para rodar localmente
 2. Maven 3.8 ou superior
 3. Banco de dados (ex: PostgreSQL)
 4. Kafka — necessário para produzir/consumir eventos
+5. Docker
+6. Postman
 
 Configuração
 - Editar "src/main/resources/application.properties" ou "application.yml":
@@ -41,7 +43,9 @@ Como rodar localmente (opções)
     - Atualizar configurações de execução (profiles, variáveis de ambiente) conforme "application.properties"
     - Rodar os comandos "clean" "install" do maven
     - Run \(ou Debug\) da classe principal Spring Boot.
-
+3. No Postman
+    - Importar coleção Postman disponível em "BTG.postman_collection.json"
+    - Testar endpoints REST (criar delivery, consultar por orderId, histórico por orderId)
 
 Resumo
 - Projeto Java Spring Boot com arquitetura MVC e outbox pattern para integração resiliente com Kafka.
