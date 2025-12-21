@@ -9,6 +9,7 @@ Tecnologias
 - Maven 3.8+\
 - Spring Boot 3+\
 - Spring Data JPA
+- Docker (para facilitar setup local)
 - Kafka (producer/consumer)
 - Banco de dados configurável (ex.: PostgreSQL)
   Arquitetura
