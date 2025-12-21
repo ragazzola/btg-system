@@ -7,6 +7,7 @@ import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.Delivery;
 import com.example.btgsap.domain.model.HistoryOrder;
 import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
+import com.example.btgsap.exception.ResourceNotFoundException;
 import com.example.btgsap.mapper.DeliveryMapper;
 import com.example.btgsap.mapper.HistoryMapper;
 import com.example.btgsap.repository.DeliveryOutboxRepository;
@@ -60,6 +61,10 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
 
     @Override
     public DeliveryDTO getDeliveryOrder(String orderId) {
+        Delivery model = repository.findByOrderId(orderId);
+        if(model == null) {
+            throw new ResourceNotFoundException("Delivery order not found for orderId: " + orderId);
+        }
         return deliveryMapper.toDeliveryDto(repository.findByOrderId(orderId));
     }
 
@@ -67,6 +72,9 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
     public List<HistoryDTO> getHistoryById(String orderId) {
         List<HistoryDTO> dtoList = new ArrayList<>();
         List<HistoryOrder> model = historyOrderRepository.findAllByOrderId(orderId);
+        if(model.isEmpty()) {
+         throw new ResourceNotFoundException("No history found for orderId: " + orderId);
+        }
         model.forEach(detail ->
                         dtoList.add(historyMapper.toHistoryDto(detail)));
         return dtoList;

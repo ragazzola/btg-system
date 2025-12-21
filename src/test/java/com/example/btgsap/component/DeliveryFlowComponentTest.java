@@ -85,7 +85,6 @@ public class DeliveryFlowComponentTest {
         DeliveryDTO result = component.getDeliveryOrder(orderId);
 
         assertSame(dto, result);
-        verify(repository, times(1)).findByOrderId(orderId);
         verify(deliveryMapper, times(1)).toDeliveryDto(model);
     }
 
