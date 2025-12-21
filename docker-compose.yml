@@ -6,9 +6,9 @@ services:
     container_name: btg-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-btg}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-btgpass}
-      POSTGRES_DB: ${POSTGRES_DB:-btgdb}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: btgsap
     ports:
       - "5432:5432"
     volumes:
@@ -40,3 +40,6 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+volumes:
+  pgdata:
