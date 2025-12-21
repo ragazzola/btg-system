@@ -43,9 +43,10 @@
 				"method": "GET",
 				"header": [
 					{
-						"key": "orderId",
-						"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
-						"type": "text"
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
 					}
 				],
 				"body": {
@@ -58,7 +59,7 @@
 					}
 				},
 				"url": {
-					"raw": "localhost:8080/delivery-flow/details",
+					"raw": "localhost:8080/delivery-flow/details?orderId=delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
 					"host": [
 						"localhost"
 					],
@@ -66,6 +67,12 @@
 					"path": [
 						"delivery-flow",
 						"details"
+					],
+					"query": [
+						{
+							"key": "orderId",
+							"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09"
+						}
 					]
 				}
 			},
@@ -80,9 +87,10 @@
 				"method": "GET",
 				"header": [
 					{
-						"key": "orderId",
-						"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
-						"type": "text"
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
 					}
 				],
 				"body": {
@@ -95,7 +103,7 @@
 					}
 				},
 				"url": {
-					"raw": "localhost:8080/delivery-flow/history",
+					"raw": "localhost:8080/delivery-flow/history?orderId=delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
 					"host": [
 						"localhost"
 					],
@@ -103,6 +111,12 @@
 					"path": [
 						"delivery-flow",
 						"history"
+					],
+					"query": [
+						{
+							"key": "orderId",
+							"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09"
+						}
 					]
 				}
 			},

@@ -27,14 +27,14 @@ public class DeliveryFlowController {
 
     @GetMapping(value = "/details")
     public ResponseEntity<DeliveryDTO> DeliveryFlowDetail(
-            @RequestHeader(value = "orderId") String orderId) {
+            @RequestParam(value = "orderId") String orderId) {
         return ResponseEntity.ok(deliveryFlowService.getOrderById(orderId));
     }
 
 
     @GetMapping(value = "/history")
     public ResponseEntity<List<HistoryDTO>> HistoryDetails(
-            @RequestHeader(value = "orderId") String orderId) {
+            @RequestParam(value = "orderId") String orderId) {
         return ResponseEntity.ok(deliveryFlowService.getHistoryById(orderId));
     }
 }

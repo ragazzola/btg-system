@@ -40,7 +40,6 @@ Como rodar localmente (opções)
       (responsável por criar instância do Kafka e do Postgres)
 2. Usando IntelliJ IDEA
     - Abrir o projeto em IntelliJ IDEA 2025.3
-    - Atualizar configurações de execução (profiles, variáveis de ambiente) conforme "application.properties"
     - Rodar os comandos "clean" "install" do maven
     - Run \(ou Debug\) da classe principal Spring Boot.
 3. No Postman
