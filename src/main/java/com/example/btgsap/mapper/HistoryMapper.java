@@ -1,5 +1,6 @@
 package com.example.btgsap.mapper;
 
+import com.example.btgsap.domain.dto.HistoryDTO;
 import com.example.btgsap.domain.enums.DeliveryStatus;
 import com.example.btgsap.domain.model.outbox.DeliveryOutbox;
 import com.example.btgsap.domain.model.HistoryOrder;
@@ -22,6 +23,18 @@ public class HistoryMapper {
                 .orderId(delivery.getOrderId())
                 .status(String.valueOf(delivery.getStatus()))
                 .updateAt(updatedAt)
+                .build();
+    }
+
+    public HistoryDTO toHistoryDto(HistoryOrder historyOrder) {
+        if (historyOrder == null) {
+            return null;
+        }
+
+        return HistoryDTO.builder()
+                .orderId(historyOrder.getOrderId())
+                .status(historyOrder.getStatus())
+                .updateAt(historyOrder.getUpdateAt())
                 .build();
     }
 }

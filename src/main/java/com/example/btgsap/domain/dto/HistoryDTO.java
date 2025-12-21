@@ -11,6 +11,6 @@ import lombok.NoArgsConstructor;
 @Builder
 public class HistoryDTO {
     private String orderId;
-    private String  userStatus;
+    private String status;
     private String updateAt;
 }
