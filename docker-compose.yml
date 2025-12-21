@@ -1,6 +1,23 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:15
+    container_name: btg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-btg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-btgpass}
+      POSTGRES_DB: ${POSTGRES_DB:-btgdb}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-btg} -d ${POSTGRES_DB:-btgdb}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
   zookeeper:
     image: confluentinc/cp-zookeeper:7.4.1
     environment:
