@@ -25,16 +25,15 @@ public class DeliveryFlowController {
                 deliveryFlowService.createOrder("Delivery flow created successfully"));
     }
 
-    @GetMapping(value = "/details")
+    @GetMapping(value = "/details/{orderId}")
     public ResponseEntity<DeliveryDTO> DeliveryFlowDetail(
-            @RequestParam(value = "orderId") String orderId) {
+            @PathVariable(value = "orderId") String orderId) {
         return ResponseEntity.ok(deliveryFlowService.getOrderById(orderId));
     }
 
-
-    @GetMapping(value = "/history")
+    @GetMapping(value = "/history/{orderId}")
     public ResponseEntity<List<HistoryDTO>> HistoryDetails(
-            @RequestParam(value = "orderId") String orderId) {
+            @PathVariable(value = "orderId") String orderId) {
         return ResponseEntity.ok(deliveryFlowService.getHistoryById(orderId));
     }
 }

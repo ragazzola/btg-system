@@ -15,11 +15,13 @@ import com.example.btgsap.repository.DeliveryRepository;
 import com.example.btgsap.repository.HistoryOrderRepository;
 import com.example.btgsap.util.UuidUtil;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Component
 public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
 
@@ -47,8 +49,7 @@ public class DeliveryFlowComponentImpl implements DeliveryFlowComponent {
                 .build();
 
         save(deliveryOrder);
-        System.out.println("Consulta no banco: " + repository.getReferenceById(deliveryOrder.getId()));
-        System.out.println(repository.findAll());
+        log.info("Consulta no banco: " + repository.getReferenceById(deliveryOrder.getId()));
         return deliveryMapper.toDeliveryDto(deliveryOrder);
     }
 

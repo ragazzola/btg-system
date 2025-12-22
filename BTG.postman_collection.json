@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "localhost:8080/delivery-flow/create",
+			"name": "Criar Ordem de Pedido",
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -35,7 +35,7 @@
 			"response": []
 		},
 		{
-			"name": "localhost:8080/delivery-flow/create Copy",
+			"name": "Consultar Status do Pedido",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -59,27 +59,22 @@
 					}
 				},
 				"url": {
-					"raw": "localhost:8080/delivery-flow/details?orderId=delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
+					"raw": "localhost:8080/delivery-flow/details/delivery:order-5b848e18-fb0d-4261-85e4-b459b3596cad",
 					"host": [
 						"localhost"
 					],
 					"port": "8080",
 					"path": [
 						"delivery-flow",
-						"details"
-					],
-					"query": [
-						{
-							"key": "orderId",
-							"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09"
-						}
+						"details",
+						"delivery:order-5b848e18-fb0d-4261-85e4-b459b3596cad"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "localhost:8080/delivery-flow/create Copy 2",
+			"name": "Consultar Historico do Pedido",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -103,19 +98,21 @@
 					}
 				},
 				"url": {
-					"raw": "localhost:8080/delivery-flow/history?orderId=delivery:order-58679d67-643c-4c15-b87b-f612e4576a09",
+					"raw": "localhost:8080/delivery-flow/history/delivery:order-5b848e18-fb0d-4261-85e4-b459b3596cad",
 					"host": [
 						"localhost"
 					],
 					"port": "8080",
 					"path": [
 						"delivery-flow",
-						"history"
+						"history",
+						"delivery:order-5b848e18-fb0d-4261-85e4-b459b3596cad"
 					],
 					"query": [
 						{
-							"key": "orderId",
-							"value": "delivery:order-58679d67-643c-4c15-b87b-f612e4576a09"
+							"key": "",
+							"value": "",
+							"disabled": true
 						}
 					]
 				}
